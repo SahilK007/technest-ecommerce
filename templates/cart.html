@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        <img src="{{ url_for('static', filename='images/technest-logo.svg') }}" class="brand-logo">
+        <span class="brand-name">TechNest</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+    </ul>
+</nav>
+
+<section class="container">
+
+    <h1>Your Cart</h1>
+
+    {% if items %}
+        {% for item in items %}
+        <div class="cart-item">
+            <img src="{{ url_for('static', filename=item.product.image) }}">
+
+            <div>
+                <h3>{{ item.product.name }}</h3>
+                <p>₹{{ item.subtotal }}</p>
+
+                <a href="/increase/{{ item.product.id }}">+</a>
+                <a href="/decrease/{{ item.product.id }}">−</a>
+                <a href="/remove-from-cart/{{ item.product.id }}">Remove</a>
+            </div>
+        </div>
+        {% endfor %}
+
+        <h2>Total: ₹{{ total }}</h2>
+        <a href="/checkout" class="primary-btn">Checkout</a>
+
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

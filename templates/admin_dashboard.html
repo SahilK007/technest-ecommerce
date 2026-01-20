@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Admin Panel</div>
+    <ul>
+        <li><a href="/admin/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<section class="cart-page">
+    <h1>Manage Products</h1>
+
+    <h3>Add Product</h3>
+    <form method="post" action="/admin/add-product">
+        <input name="name" placeholder="Product Name" required><br><br>
+        <input name="category" placeholder="Category" required><br><br>
+        <input name="price" placeholder="Price" required><br><br>
+        <input name="image" placeholder="Image Path (images/xxx.png)" required><br><br>
+        <button class="primary-btn">Add Product</button>
+    </form>
+
+    <hr><br>
+
+    <h3>Existing Products</h3>
+    {% for p in products %}
+        <p>
+            {{ p.name }} — ₹{{ p.price }}
+            <a href="/admin/delete-product/{{ p.id }}" style="color:red;">Delete</a>
+        </p>
+    {% endfor %}
+</section>
+
+</body>
+</html>

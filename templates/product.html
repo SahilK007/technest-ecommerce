@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} | TechNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR (SAME AS HOME) -->
+<nav class="navbar">
+    <div class="brand">
+        <img src="{{ url_for('static', filename='images/technest-logo.svg') }}" class="brand-logo">
+        <span class="brand-name">TechNest</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/wishlist">Wishlist</a></li>
+        <li><a href="/cart">Cart</a></li>
+        {% if session.get("user") %}
+            <li class="nav-user">Hi, {{ session.get("user") }}</li>
+            <li><a href="/logout">Logout</a></li>
+        {% else %}
+            <li><a href="/login">Login</a></li>
+        {% endif %}
+        <li>
+            <button onclick="document.body.classList.toggle('dark')">Mode</button>
+        </li>
+    </ul>
+</nav>
+
+<!-- PRODUCT CONTENT -->
+<section class="container">
+
+    <div class="product-page">
+
+        <!-- IMAGE -->
+        <div class="product-image-box">
+            <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="product-info-box">
+            <h1 class="product-title">{{ product.name }}</h1>
+            <p class="price">₹{{ product.price }}</p>
+
+            <p class="product-description">
+                Designed for performance, durability, and everyday reliability.
+                A perfect choice for modern users who value quality and innovation.
+            </p>
+
+            <div class="product-actions">
+                <a href="/add-to-cart/{{ product.id }}" class="primary-btn">
+                    Add to Cart
+                </a>
+                <a href="/add-to-wishlist/{{ product.id }}" class="secondary-btn">
+                    Add to Wishlist
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SPECIFICATIONS -->
+    <h2 class="section-title">Specifications</h2>
+
+    <div class="spec-grid">
+        <div><strong>Category</strong><span>{{ product.category }}</span></div>
+        <div><strong>Brand</strong><span>{{ product.name.split()[0] }}</span></div>
+        <div><strong>Warranty</strong><span>1 Year Manufacturer Warranty</span></div>
+        <div><strong>Return Policy</strong><span>7 Days Replacement</span></div>
+        <div><strong>Delivery</strong><span>Free Delivery in 3–5 Days</span></div>
+    </div>
+
+    <!-- EXTRA INFO -->
+    <h2 class="section-title">Why buy from TechNest?</h2>
+    <ul class="feature-list">
+        <li>✔ Secure payments & data protection</li>
+        <li>✔ Trusted quality assurance</li>
+        <li>✔ Easy returns & fast support</li>
+    </ul>
+
+</section>
+
+</body>
+</html>

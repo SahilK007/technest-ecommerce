@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<section class="auth-page">
+    <div class="auth-card">
+        <h1>Admin Login</h1>
+
+        <form method="post">
+            <input type="email" name="email" placeholder="Admin Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button class="primary-btn">Login</button>
+        </form>
+    </div>
+</section>
+
+</body>
+</html>
